@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Fairuz Zaky | Developer Portfolio</title>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<style>
+:root{
+  --bg-dark:#0F172A;
+  --bg-card:#1E293B;
+  --border-color:#334155;
+  --text-light:#E2E8F0;
+  --text-muted:#94A3B8;
+  --accent-blue:#38BDF8;
+  --accent-hover:#7DD3FC;
+}
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-padding-top:80px;}
+body{background:var(--bg-dark);color:var(--text-light);font-family:'Poppins',sans-serif;overflow-x:hidden;transition:all 0.3s;}
+::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-track{background:var(--bg-card);} ::-webkit-scrollbar-thumb{background:var(--accent-blue);border-radius:10px;}
+.container{width:90%;max-width:1100px;margin:0 auto;padding:5rem 0;}
+.section-title{text-align:center;font-family:'Montserrat',sans-serif;font-size:2.5rem;margin-bottom:3rem;color:var(--text-light);font-weight:800;}
+.section-title span{color:var(--accent-blue);}
+
+/* Navbar */
+nav{width:100%;padding:1rem 5%;position:fixed;top:0;left:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;background:rgba(15,23,42,0.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-color);transition:top 0.3s;}
+nav .logo{font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-light);cursor:pointer;}
+nav ul{list-style:none;display:flex;gap:2.5rem;}
+nav ul li a{color:var(--text-muted);text-decoration:none;font-weight:600;position:relative;transition:color 0.3s ease;}
+nav ul li a:hover{color:var(--accent-hover);}
+.burger{display:none;cursor:pointer;z-index:1001;}
+.burger div{width:25px;height:3px;background:var(--text-light);margin:5px;transition:all 0.3s ease;}
+
+/* Hero Section */
+#home{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;}
+#three-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;}
+.header-container{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;position:relative;z-index:1;width:100%;padding:0 5%;}
+.header-container .profile-image{width:250px;height:250px;border-radius:50%;border:4px solid var(--accent-blue);box-shadow:0 0 30px rgba(56,189,248,0.5);object-fit:cover;transition:transform 0.3s;}
+.header-text{max-width:600px;}
+.header-text h1{font-family:'Montserrat',sans-serif;font-size:2.5rem;margin-bottom:1rem;color:var(--text-light);}
+.header-text h1 span{color:var(--accent-blue);}
+.header-text p{color:var(--text-muted);line-height:1.8;font-size:1.1rem;}
+.social-links{margin-top:1.5rem;display:flex;gap:1rem;}
+.social-links a{color:var(--text-muted);font-size:1.8rem;transition:color 0.3s,transform 0.3s;}
+.social-links a:hover{color:var(--accent-blue);transform:translateY(-3px);}
+
+/* About Section */
+.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem;align-items:center;}
+.about-text p{color:var(--text-muted);margin-bottom:1rem;line-height:1.8;}
+.about-info ul{list-style:none;}
+.about-info li{margin-bottom:0.8rem;color:var(--text-muted);}
+.about-info li strong{color:var(--text-light);min-width:80px;display:inline-block;}
+
+/* Services Section */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;}
+.service-card{background:var(--bg-card);padding:2rem;border-radius:12px;border:1px solid var(--border-color);transition:transform 0.3s,border-color 0.3s;}
+.service-card:hover{transform:translateY(-10px);border-color:var(--accent-blue);}
+.service-card .icon{font-size:3rem;color:var(--accent-blue);margin-bottom:1rem;}
+.service-card h3{font-family:'Montserrat',sans-serif;margin-bottom:0.5rem;font-size:1.2rem;}
+.service-card p{color:var(--text-muted);line-height:1.7;}
+
+/* Skills Section */
+.skills-container{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;}
+.skill-card{background:var(--bg-card);padding:1.5rem;border-radius:12px;display:flex;justify-content:center;align-items:center;border:1px solid var(--border-color);transition:transform 0.3s,box-shadow 0.3s;}
+.skill-card:hover{transform:translateY(-10px);box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.skill-card img{width:70px;height:70px;object-fit:contain;}
+
+/* Projects Section */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;}
+.project-card{background:var(--bg-card);border-radius:12px;overflow:hidden;border:1px solid var(--border-color);display:flex;flex-direction:column;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;}
+.project-card:hover{transform:translateY(-10px);box-shadow:0 15px 30px rgba(0,0,0,0.3);}
+.project-image img{width:100%;height:220px;object-fit:cover;transition:transform 0.4s ease;}
+.project-card:hover .project-image img{transform:scale(1.1);}
+.project-content{padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;}
+.project-content h3{font-family:'Montserrat',sans-serif;font-size:1.3rem;margin-bottom:0.5rem;}
+.project-content p{color:var(--text-muted);line-height:1.7;flex-grow:1;margin-bottom:1rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.project-tags span{background:var(--border-color);color:var(--text-light);padding:0.3rem 0.7rem;font-size:0.8rem;border-radius:5px;}
+.project-links a{color:var(--text-muted);font-size:1.5rem;margin-right:1rem;transition:color 0.3s;}
+.project-links a:hover{color:var(--accent-blue);}
+
+/* Footer */
+footer{background:var(--bg-card);padding:2rem 5%;text-align:center;border-top:1px solid var(--border-color);}
+.footer-socials{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;}
+.footer-socials a{color:var(--text-muted);font-size:1.5rem;transition:color 0.3s,transform 0.3s;}
+.footer-socials a:hover{color:var(--accent-blue);transform:translateY(-3px);}
+.footer-text{color:var(--text-muted);font-size:0.9rem;}
+
+/* Responsive */
+@media(max-width:992px){.about-grid{grid-template-columns:1fr;}}
+@media(max-width:768px){
+  nav ul{position:fixed;top:0;right:-100%;flex-direction:column;background:var(--bg-card);width:60%;height:100vh;gap:2rem;padding:6rem 2rem 2rem 2rem;transition:right 0.4s ease-in-out;}
+  nav ul.active{right:0;}
+  .burger{display:block;}
+  .burger.toggle .line1{transform:rotate(-45deg) translate(-5px,6px);}
+  .burger.toggle .line2{opacity:0;}
+  .burger.toggle .line3{transform:rotate(45deg) translate(-5px,-6px);}
+  .header-container{flex-direction:column;text-align:center;}
+  .social-links{justify-content:center;}
+  .about-grid{text-align:center;}
+}
+
+/* Loading Screen */
+#loading-screen{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-dark);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:2000;transition:opacity 0.6s;
+}
+#loading-screen img{width:150px;height:150px;border-radius:50%;margin-bottom:1rem;animation:spin 3s linear infinite;}
+#loading-screen button{padding:0.5rem 1.2rem;border:none;background:var(--accent-blue);color:#fff;border-radius:6px;cursor:pointer;font-weight:600;transition:background 0.3s;}
+#loading-screen button:hover{background:var(--accent-hover);}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <img src="assets/IMG_20250717_181316.jpg" alt="Foto Profil">
+  <button id="skip-loading">Skip</button>
+</div>
+
+<nav id="navbar">
+  <div class="logo">Fairuz.Zaky</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <div class="burger"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
+</nav>
+
+<section id="home">
+  <canvas id="three-canvas"></canvas>
+  <div class="header-container container" data-aos="fade-up">
+    <div>
+      <img src="assets/IMG_20250717_181316.jpg" alt="Foto Profil" class="profile-image" data-aos="zoom-in">
+    </div>
+    <div class="header-text">
+      <h1>Hello, I'm <span>M.Fairuz Zaky</span></h1>
+      <p>Seorang siswa kelas 9 yang memiliki hasrat di dunia koding dan IoT. Saya senang membangun proyek kreatif sambil terus menjelajahi teknologi baru.</p>
+      <div class="social-links">
+        <a href="https://github.com/oiananna" target="_blank"><i class='bx bxl-github'></i></a>
+        <a href="https://instagram.com/ruzzz_95" target="_blank"><i class='bx bxl-instagram'></i></a>
+        <a href="#" target="_blank"><i class='bx bxl-linkedin'></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="container">
+  <h2 class="section-title" data-aos="fade-up">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text" data-aos="fade-right" data-aos-delay="200">
+      <h3>Developer & Inovator Masa Depan</h3>
+      <p>Sejak pertama kali mengenal dunia koding, saya langsung jatuh cinta pada proses mengubah ide menjadi sesuatu yang nyata dan fungsional. Bagi saya, setiap baris kode adalah kesempatan untuk belajar dan setiap proyek adalah petualangan baru.</p>
+      <p>Saya sangat tertarik pada Internet of Things (IoT) karena kemampuannya menghubungkan dunia digital dan fisik. Tujuan saya adalah terus mengasah kemampuan problem-solving, kreativitas, dan logika untuk menciptakan solusi teknologi yang bermanfaat di masa depan.</p>
+    </div>
+    <div class="about-info" data-aos="fade-left" data-aos-delay="400">
+      <ul>
+        <li><strong>Nama:</strong> M. Fairuz Zaky</li>
+        <li><strong>Umur:</strong> 15 Tahun</li>
+        <li><strong>Email:</strong>-</li>
+        <li><strong>Lokasi:</strong>-</li>
+        <li><strong>Status:</strong> Pelajar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="container">
+  <h2 class="section-title" data-aos="fade-up">What I <span>Offer</span></h2>
+  <div class="services-grid">
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="icon"><i class='bx bx-code-alt'></i></div>
+      <h3>Web Development</h3>
+      <p>Membangun website sederhana yang responsif dan fungsional menggunakan HTML, CSS, dan JavaScript.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="icon"><i class='bx bx-chip'></i></div>
+      <h3>IoT Prototyping</h3>
+      <p>Merancang dan membuat prototipe proyek IoT, dari sensor sederhana hingga sistem otomasi kecil menggunakan Arduino.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+      <div class="icon"><i class='bx bx-bot'></i></div>
+      <h3>Automation Scripting</h3>
+      <p>Membuat script sederhana untuk mengotomatisasi tugas-tugas dasar atau mengontrol perangkat keras.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="container">
+  <h2 class="section-title" data-aos="fade-up">Technical <span>Skills</span></h2>
+  <div class="skills-container">
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="200"><img src="assets/html.png" alt="HTML"></div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="300"><img src="assets/css3-logo-png-transparent.png" alt="CSS"></div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="400"><img src="assets/js.png" alt="JavaScript"></div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="500"><img src="assets/10355707.png" alt="Arduino"></div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="600"><img src="assets/cpp.png" alt="C++"></div>
+  </div>
+</section>
+
+<section id="projects" class="container">
+<h2 class="section-title" data-aos="fade-up">My <span>Projects</span></h2>
+<div class="projects-grid">
+
+<div class="project-card" data-aos="fade-up" data-aos-delay="200" data-project="1">
+  <div class="project-image"><img src="assets/led.jpg" alt="hand gesture"></div>
+  <div class="project-content">
+    <h3>Hand Gesture Controlled LED dengan ESP8266</h3>
+    <p>Proyek ini memanfaatkan ESP8266 untuk mengontrol lima LED secara real-time menggunakan gesture tangan yang dideteksi oleh MediaPipe melalui kamera.</p>
+    <div class="project-tags"><span>Esp8266</span><span>C++</span><span>Opencv</span></div>
+    <div class="project-links">
+      <a href="https://github.com/oiananna" target="_blank"><i class='bx bxl-github'></i></a>
+      <a href="#" target="_blank"><i class='bx bx-link-external'></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-card" data-aos="fade-up" data-aos-delay="400" data-project="2">
+  <div class="project-image"><img src="assets/car.jpg" alt="Robot"></div>
+  <div class="project-content">
+    <h3>Robot kontrol Bluetooth</h3>
+    <p>Proyek robot mobil ini dikendalikan menggunakan ESP8266 dan modul Bluetooth, memungkinkan pengguna menggerakkan mobil melalui sinyal Bluetooth dari perangkat pengendali.</p>
+    <div class="project-tags"><span>Arduino</span><span>Robotics</span><span>C++</span></div>
+    <div class="project-links">
+      <a href="#" target="_blank"><i class='bx bxl-github'></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="project-card" data-aos="fade-up" data-aos-delay="600" data-project="3">
+  <div class="project-image"><img src="assets/landing page.png" alt="landing page"></div>
+  <div class="project-content">
+    <h3>Landing page</h3>
+    <p>Proyek ini membuat landing page interaktif untuk sebuah game, menampilkan informasi game, screenshot, fitur, dan tombol download/play.</p>
+    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+    <div class="project-links">
+      <a href="https://github.com/oiananna" target="_blank"><i class='bx bxl-github'></i></a>
+      <a href="#" target="_blank"><i class='bx bx-link-external'></i></a>
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="footer-socials">
+<a href="https://github.com/oiananna" target="_blank"><i class='bx bxl-github'></i></a>
+<a href="https://instagram.com/ruzzz_95" target="_blank"><i class='bx bxl-instagram'></i></a>
+<a href="#" target="_blank"><i class='bx bxl-linkedin'></i></a>
+</div>
+<p class="footer-text">&copy; <span id="year"></span> M. Fairuz Zaky. All Rights Reserved.</p>
+</footer>
+
+<script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.157.0/build/three.module.js" } }
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script type="module">
+AOS.init({duration:800,once:true});
+const burger=document.querySelector('.burger');
+const navLinks=document.querySelector('nav ul');
+burger.addEventListener('click',()=>{navLinks.classList.toggle('active');burger.classList.toggle('toggle');});
+document.getElementById('year').textContent=new Date().getFullYear();
+let lastScrollTop=0;
+const navbar=document.getElementById('navbar');
+window.addEventListener("scroll",function(){let scrollTop=window.pageYOffset||document.documentElement.scrollTop;if(scrollTop>lastScrollTop){navbar.style.top="-80px";}else{navbar.style.top="0";}lastScrollTop=scrollTop;});
+
+// Three.js Interactive
+import * as THREE from 'three';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#three-canvas'),alpha:true});
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth,window.innerHeight);
+camera.position.setZ(5);
+
+// Object
+const geometry=new THREE.IcosahedronGeometry(2,0);
+const material=new THREE.MeshBasicMaterial({color:0x38BDF8,wireframe:true});
+const obj=new THREE.Mesh(geometry,material);
+scene.add(obj);
+
+// Particles
+const particles=new THREE.BufferGeometry();
+const particleCount=5000;
+const positions=new Float32Array(particleCount*3);
+for(let i=0;i<particleCount*3;i++){positions[i]=(Math.random()-0.5)*50;}
+particles.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const particleMaterial=new THREE.PointsMaterial({color:0x38BDF8,size:0.05});
+const particleSystem=new THREE.Points(particles,particleMaterial);
+scene.add(particleSystem);
+
+let mouseX=0,mouseY=0;
+document.addEventListener('mousemove',(event)=>{mouseX=(event.clientX/window.innerWidth)*2-1;mouseY=-(event.clientY/window.innerHeight)*2+1;});
+let isDragging=false,lastX,lastY;
+document.addEventListener('mousedown',(e)=>{isDragging=true;lastX=e.clientX;lastY=e.clientY;});
+document.addEventListener('mouseup',()=>{isDragging=false;});
+document.addEventListener('mousemove',(e)=>{if(isDragging){let dx=e.clientX-lastX;let dy=e.clientY-lastY;obj.rotation.y+=dx*0.01;obj.rotation.x+=dy*0.01;lastX=e.clientX;lastY=e.clientY;}});
+
+function animate(){
+  requestAnimationFrame(animate);
+  if(!isDragging){obj.rotation.y+=(mouseX-obj.rotation.y)*0.05; obj.rotation.x+=(mouseY-obj.rotation.x)*0.05;}
+  obj.rotation.y+=0.001;
+  particleSystem.rotation.y+=0.0005;
+  renderer.render(scene,camera);
+}
+window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+animate();
+
+// Loading screen
+const loading=document.getElementById('loading-screen');
+document.getElementById('skip-loading').addEventListener('click',()=>{loading.style.display='none';});
+window.addEventListener('load',()=>{setTimeout(()=>{loading.style.opacity='0';setTimeout(()=>{loading.style.display='none';},600);},1500);});
+
+</script>
+</body>
+</html>
